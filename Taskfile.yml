@@ -49,6 +49,11 @@ tasks:
       - cmake --build cpp/build --config Release
       - ctest --test-dir cpp/build -C Release --output-on-failure
 
+  cpp:check:
+    desc: Run every C++ SDK check that CI runs on Linux and macOS
+    cmds:
+      - scripts/check-cpp.sh
+
   scene:test:
     desc: Run real GPU scene and responsive rendering tests on a graphical desktop
     env:

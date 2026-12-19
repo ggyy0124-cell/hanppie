@@ -103,6 +103,7 @@ finally:
 | Python 格式与静态检查 | `task lint` |
 | Python 离线测试 | `task test` |
 | C++ SDK 离线与回环测试 | `task cpp:test` |
+| C++ SDK 全部 Linux/macOS 检查（含单头文件、课堂样例、金标向量） | `task cpp:check`，需要 Git LFS 音轨 |
 | Kotlin 协议与共享界面 | `task kotlin:test` |
 | 桌面 GPU 场景 | `task scene:test`，需要图形桌面 |
 | Android 构建与 lint | `task android:check` |

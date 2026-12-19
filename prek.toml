@@ -17,5 +17,6 @@ repo = "local"
 hooks = [
   { id = "ruff-check", name = "ruff check", language = "system", entry = "uv run ruff check --fix", types = ["python"] },
   { id = "ruff-format", name = "ruff format", language = "system", entry = "uv run ruff format", types = ["python"] },
+  { id = "python-all-exports", name = "python __all__ layout", language = "system", entry = "uv run python scripts/lint/check_all_exports.py", types = ["python"], exclude = "^(src/robomaster|assets/s1-system|shared/src/commonMain/composeResources/files/presets)/" },
   { id = "pytest", name = "pytest", language = "system", entry = "uv run pytest", pass_filenames = false, stages = ["pre-push"] },
 ]
