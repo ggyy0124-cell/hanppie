@@ -19,7 +19,7 @@ scripts/check-cpp.sh            # 或单独一步：build | single-header | clas
 - 改了 `src/hanppie` 的协议或载荷：重新生成 `cpp/tests/golden_vectors.inc` 再跑 `golden`。
 - 改了课堂样例：先 `python3 cpp/tools/generate_classroom_samples.py`，再跑 `classroom`。
 
-**Windows**：以 CMake/ctest 为准（`task cpp:test`），Dev-C++ 4.9.2 由 CI 的 `devcpp` 作业检查，`check-cpp.sh` 不支持 Git Bash。
+**Windows**：以 CMake/ctest 为准（`task cpp:test`），Dev-C++ 4.9.2 由 CI 的 `devcpp` 作业检查，`check-cpp.sh` 不支持 Git Bash。没装 Visual Studio 时，CMake 默认的 VS 生成器会失败，配置时加 `-G Ninja` 或 `-G "MinGW Makefiles"`。
 
 - 新生成的 exe 第一次联网时，Windows 防火墙会短暂拦截 UDP，首次运行的连接结果不可信，放行后重跑。
 - PowerShell 默认编码与 GBK 控制台不同，看到乱码先确认编码，再判断是不是程序问题。SDK 输出只用 ASCII。
@@ -58,7 +58,7 @@ Gradle 配置了 `-Xmx4g`，小内存机器上先关掉其他大进程。UI 改�
 ## 真机安全
 
 - 运行前由负责人确认场地空旷，有人守在机器人旁随时断电。
-- 启动前倒数 5 秒；电量不低于 30%。
+- 启动前倒数 5 秒；电量不低于 30% 且没有低电告警（告警时灯光等外显行为会被覆盖，无法观测）。
 - 中断运动用程序的正常退出或停止指令，不强杀进程：强杀时程序来不及发出停止和归零。
 - 同一时间只有一个控制端连接。
-- 输出和记录里的 AppID 打码；不提交设备备份、序列号或自动生成的实机日志。
+- AppID 只留在进程内存里，不写入配置文件或环境变量；输出和记录里的 AppID 打码；不提交设备备份、序列号或自动生成的实机日志。

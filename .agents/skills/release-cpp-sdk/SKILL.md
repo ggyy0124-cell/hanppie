@@ -30,7 +30,7 @@ git push origin <脚本输出的标签名>
 
 ## 3. 发布 Release
 
-从标签对应的提交生成附件：
+从标签对应的提交生成附件。以下命令在 Linux/macOS 上执行；在 Windows 上用 Git Bash，并把 `python3` 换成 `python`（`python3` 可能指向 Microsoft Store 的占位程序）：
 
 ```bash
 git switch --detach <标签名>
