@@ -35,12 +35,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - name: Compile and run the single header with the exam options
-        shell: bash
-        run: |
-          python3 cpp/tools/amalgamate.py cpp/build/single/hanppie.h
-          g++ -O2 -std=c++11 -DONLINE_JUDGE -Wall -Wextra -Icpp/build/single \
-            cpp/tests/single_header.cpp -o cpp/build/single/check
-          cpp/build/single/check
+        run: scripts/check-cpp.sh single-header
 
   devcpp:
     name: C++ Dev-C++ 5.11 (TDM-GCC 4.9.2)
@@ -84,16 +79,10 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.10"
-      - name: Check classroom samples match their C++ sources
-        run: |
-          git lfs pull --include="shared/src/commonMain/composeResources/files/presets/friday_disco/audio/0_friday_night.opus" --exclude=""
-          python cpp/tools/generate_classroom_samples.py --check
-      - name: Test the classroom runner
-        run: python -m unittest discover -s cpp/classroom -v
-      - name: Compile every embedded classroom sample on Linux
-        run: |
-          python cpp/tools/amalgamate.py cpp/build/classroom/hanppie.h
-          python cpp/tools/check_classroom_samples.py --header cpp/build/classroom/hanppie.h
+      - name: Fetch the classroom audio track from Git LFS
+        run: git lfs pull --include="shared/src/commonMain/composeResources/files/presets/friday_disco/audio/0_friday_night.opus" --exclude=""
+      - name: Check, test and compile the classroom samples
+        run: scripts/check-cpp.sh classroom
 
   golden:
     name: C++ golden vectors
@@ -109,4 +98,4 @@ jobs:
           enable-cache: true
       - run: uv sync --locked
       - name: Check C++ golden vectors match the Python reference
-        run: uv run python cpp/tests/generate_golden.py | diff - cpp/tests/golden_vectors.inc
+        run: scripts/check-cpp.sh golden
